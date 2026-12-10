@@ -1,0 +1,1 @@
+PASS: registro, consulta, integridad, duplicado, permisos, aceptación, resolución única y rechazo

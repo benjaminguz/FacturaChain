@@ -1,0 +1,11 @@
+[PASS] C1 Despliegue con 3 miembros  ->  3
+[PASS] C2 Un no miembro propone  ->  rechazada: Solo miembros
+[PASS] C3 Un miembro propone acreditar al candidato  ->  solicitudes[0].candidato = 0xA45CC043…
+[PASS] C4 Primer voto (1 de 3, no alcanza mayoría)  ->  0
+[PASS] C5 El mismo miembro vota dos veces  ->  rechazada: Ya voto
+[PASS] C6 Un no miembro vota  ->  rechazada: Solo miembros
+[PASS] C7 Segundo voto (2 de 3, mayoría simple)  ->  1
+[PASS] C8 Votar una solicitud ya cerrada  ->  rechazada: Solicitud cerrada
+[PASS] C9 Proponer a quien ya está acreditado  ->  rechazada: Ya acreditado
+[PASS] C10 La credencial no es transferible  ->  0 funciones
+RESUMEN: 10/10 casos correctos

@@ -1,1 +1,16 @@
-{"name":"facturachain-lab","version":"2.0.0","private":true,"scripts":{"start":"node scripts/start.cjs","test":"node scripts/test.cjs"},"dependencies":{"ethers":"6.13.5","ganache":"7.9.2","solc":"0.8.24"}}
+{
+  "name": "facturachain-lab",
+  "version": "2.0.0",
+  "private": true,
+  "scripts": {
+    "start": "node scripts/start.cjs",
+    "test": "node scripts/test.cjs",
+    "test:detallado": "node scripts/test_detallado.cjs",
+    "test:credencial": "node scripts/test_credencial.cjs"
+  },
+  "dependencies": {
+    "ethers": "6.13.5",
+    "ganache": "7.9.2",
+    "solc": "0.8.24"
+  }
+}

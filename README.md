@@ -1,18 +1,43 @@
 # FacturaChain 2.0
-Prototipo académico de integridad documental. No usa dinero real ni facturas reales.
+Prototipo académico de integridad documental (BCY0010 Fundamentos de Blockchain, Duoc UC). No usa dinero real ni facturas reales.
+
+## Qué hace
+Registra la **huella SHA-256** de una factura ficticia en un contrato inteligente, permite **verificar** si un archivo coincide con lo registrado y deja que **solo el receptor designado** acepte o rechace la factura, una única vez. Se guardan solo huella, direcciones, fecha y estado; nunca el archivo.
 
 ## Arranque en Windows
 1. Instalar Node.js LTS desde https://nodejs.org/ si `node -v` no funciona.
-2. Extraer el ZIP. Doble clic en `iniciar.bat`. La primera ejecución descarga dependencias de npm (requiere Internet).
-3. Abrir http://localhost:8000. Elegir EVM local, pulsar Conectar entorno. Ganache crea tres cuentas ficticias y despliega automáticamente el mismo contrato probado en Remix. La cuenta seleccionada firma mediante el nodo local de desarrollo; no requiere MetaMask ni claves privadas personales.
-4. Descargar el archivo de ejemplo desde la interfaz, seleccionarlo y registrar DEMO-001 con Emisor A y receptor B precargado. Verificar y consultar. Cambiar a Receptor B y aceptar. La consola muestra hash y bloque de la transacción. No cerrar la terminal mientras se usa. El estado EVM se reinicia al cerrar el proceso.
-5. Para pruebas automáticas, cerrar el servidor y ejecutar `npm test` en la carpeta raíz. No se han podido ejecutar aquí por falta de acceso a npm. JavaScript pasó `node --check`.
+2. Extraer el ZIP. Doble clic en `iniciar.bat` (la primera vez descarga dependencias; requiere Internet).
+3. Abrir http://localhost:8000, elegir **EVM local** y pulsar **Conectar entorno**. Ganache crea tres cuentas ficticias y despliega el contrato `contracts/FacturaChain.sol` (el mismo que se probó en Remix).
+4. Pulsar **Firmar para iniciar**: la cuenta firma un mensaje y la interfaz recupera la dirección del firmante para comprobar que coincide (ECDSA).
+5. Descargar el archivo de ejemplo, seleccionarlo y **Registrar factura** (DEMO-001, Emisor A → Receptor B). Luego **Verificar documento** y **Consultar estado**.
+6. Cambiar a **Receptor B**, firmar de nuevo y pulsar **Aceptar**. La consola muestra hash y bloque de cada transacción. Un segundo intento de resolver es rechazado con el motivo "Ya resuelta".
+7. No cerrar la terminal mientras se usa. El estado de la EVM local se reinicia al cerrarla.
+
+## Pruebas automáticas (cerrar el servidor antes)
+| Comando | Qué prueba | Resultado verificado |
+|---|---|---|
+| `npm test` | Flujo básico | PASS |
+| `npm run test:detallado` | 14 casos del contrato principal (registro, integridad, duplicado, datos inválidos, permisos, inexistente, aceptar, segunda resolución, rechazar) | 14/14 |
+| `npm run test:credencial` | 10 casos del módulo complementario de credencial y votación | 10/10 |
+
+Resultados obtenidos al ejecutar los tres comandos con Node.js 22 sobre este mismo código. Se recomienda repetirlos en el PC propio y conservar la captura.
 
 ## Remix
-El archivo contracts/FacturaChain.sol se conserva sin cambios. El despliegue automático es independiente de Remix VM: las facturas previas no se trasladan. No necesitas borrar ni modificar tu contrato de Remix. Las capturas anteriores siguen siendo evidencia de ese contrato.
+`contracts/FacturaChain.sol` no se modificó respecto de la versión probada en Remix VM; las capturas de Remix siguen siendo evidencia de ese contrato. El despliegue automático de Ganache es independiente de Remix VM: las facturas de uno no aparecen en el otro.
+
+## Módulo complementario (diseño de fase 2)
+`contracts/CredencialParticipante.sol`: credencial **no transferible** (sin función de transferencia) con votación por mayoría simple de miembros fundadores. Está implementado y probado en EVM local, pero **no está integrado** en `FacturaChain.sol` ni se probó en Remix. La integración futura sería que `registrar` exija que el emisor tenga credencial.
 
 ## Publicación
-Subir el contenido de esta carpeta a un repositorio GitHub (no subir node_modules, secretos, ni facturas reales). Activar GitHub Pages desde Settings > Pages > Deploy from a branch, main / root. El index.html raíz redirige a web/. En Pages seleccionar Simulación y conectar; no ejecuta el nodo local de otro PC. Para una demostración EVM ejecutar iniciar.bat localmente. Declarar que la URL pública es simulada, no afirmar integración remota. Si el docente exige DApp on-chain accesible públicamente, falta un despliegue compartido de prueba autorizado por el curso.
+Subir esta carpeta a un repositorio GitHub (sin `node_modules`, secretos ni facturas reales). Activar GitHub Pages desde Settings > Pages > Deploy from a branch (main / root). `index.html` redirige a `web/`. En Pages solo funciona el modo **Simulación** (sin blockchain); para la demostración con EVM ejecutar `iniciar.bat` localmente. La URL pública es una simulación y así debe declararse.
 
 ## Arquitectura y alcance
-HTML/CSS/JS → ethers → JSON-RPC local → Ganache/EVM → Solidity. SHA-256 del archivo y del folio se calcula en el navegador; se almacena solo el hash, direcciones, fecha y estado. Los eventos permiten auditoría. Un hash comprueba coincidencia, no validez tributaria ni identidad legal. No hay token propio ni DAO: se propone gobernanza de participantes y eventual token no transferible de acreditación, no implementado. Un futuro servicio autorizado podría consultar SII y aportar un resultado verificable; no se ha implementado oráculo ni acceso SII. La EVM local no demuestra consenso distribuido real. Riesgos: pérdida de claves en redes reales, metadatos públicos, errores del contrato y dependencia de fuentes externas. La firma de transacciones locales la realiza el nodo con cuentas de prueba; no equivale a firma electrónica avanzada chilena.
+HTML/CSS/JS → ethers → JSON-RPC local → Ganache/EVM → Solidity. El SHA-256 se calcula en el navegador. Los eventos `Registrada` y `Resuelta` permiten auditoría.
+
+Límites declarados:
+- Un hash comprueba coincidencia, no validez tributaria ni identidad legal del emisor.
+- No hay oráculo ni integración con el SII; se propone como trabajo futuro.
+- La EVM local es un solo nodo: no demuestra consenso distribuido real.
+- La firma de las cuentas de prueba la realiza el nodo local; no equivale a firma electrónica avanzada (Ley 19.799).
+- Cualquier dirección puede registrar como emisor; la lista de emisores acreditados es mejora pendiente (la cubriría el módulo de credencial).
+- Riesgos en redes reales: pérdida de claves, metadatos públicos, errores del contrato y dependencia de fuentes externas.

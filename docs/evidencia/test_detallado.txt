@@ -1,0 +1,16 @@
+Contrato desplegado en 0x6c3fC1557824Eef12c74438D87eC851d0E07a15F | cuentas de prueba: emisor 0x1FCdd12B receptor 0x8d5acFf0 tercero 0x86b6a6f5
+[PASS] 01 Registrar factura DEMO-001  ->  bloque 2, evento Registrada
+[PASS] 02 Consultar total  ->  1
+[PASS] 03 Verificar huella igual  ->  true
+[PASS] 04 Verificar huella distinta  ->  false
+[PASS] 05 Registrar ID duplicado  ->  rechazada: Factura duplicada
+[PASS] 06 Registrar con datos vacios (id=0)  ->  rechazada: Datos invalidos
+[PASS] 07 Registrar con receptor = emisor  ->  rechazada: Receptor invalido
+[PASS] 08 Emisor intenta resolver su propia factura  ->  rechazada: Solo receptor
+[PASS] 09 Tercero intenta resolver  ->  rechazada: Solo receptor
+[PASS] 10 Resolver factura inexistente  ->  rechazada: Factura inexistente
+[PASS] 11 Receptor acepta la factura  ->  estado 1, bloque 3
+[PASS] 12 Resolver por segunda vez  ->  rechazada: Ya resuelta
+[PASS] 13 Receptor rechaza DEMO-002  ->  estado 2
+[PASS] 14 Total final  ->  2
+RESUMEN: 14/14 casos correctos
