@@ -1,0 +1,3 @@
+FACTURA FICTICIA DEMO-001
+Emisor A | Receptor B
+Documento de laboratorio sin validez tributaria.
