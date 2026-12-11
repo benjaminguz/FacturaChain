@@ -1,1 +1,94 @@
-<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FacturaChain | Registro documental</title><link rel="stylesheet" href="style.css"></head><body><header><div class="brand"><span class="logo">FC</span><div>FacturaChain<small>Laboratorio de confianza digital</small></div></div><span class="pill" id="status">Sin conexión</span></header><main><div class="hero"><div><span class="eyebrow">BCY0010 / PROTOTIPO ACADÉMICO</span><h1>Integridad documental,<br>de principio a fin.</h1><p>Registra una huella SHA-256, verifica su integridad y resuelve una factura desde la cuenta receptora.</p></div><div class="metric"><small>FACTURAS REGISTRADAS</small><strong id="count">—</strong><button id="refresh" class="secondary">Actualizar total</button></div></div><div class="notice" id="notice">Entorno educativo. Usa únicamente archivos ficticios. La simulación no ejecuta blockchain.</div><section><h2>01 / Entorno de trabajo</h2><div class="grid"><div><label>Modalidad</label><select id="mode"><option value="evm">EVM local · transacciones de prueba</option><option value="local">Simulación · sin blockchain</option></select></div><div><label>Participante</label><select id="role"></select></div></div><button id="connect">Conectar entorno</button><button id="sign" class="secondary">Firmar para iniciar</button><pre id="account">Sin conexión</pre><pre id="session">Sesión sin firmar</pre></section><div class="grid"><section><h2>02 / Registro e integridad</h2><label>Folio o ID bytes32</label><input id="folio" value="DEMO-001"><label>Archivo ficticio</label><input id="file" type="file"><a href="factura_demo.txt" download>Archivo de ejemplo</a><label>Dirección del receptor</label><input id="recipient" placeholder="0x…"><button id="register">Registrar factura</button><button id="verify" class="secondary">Verificar documento</button><pre id="hashes">La huella se calcula en el navegador.</pre></section><section><h2>03 / Consulta y resolución</h2><label>Folio o ID bytes32</label><input id="lookup" value="DEMO-001"><button id="read" class="secondary">Consultar estado</button><div class="grid"><button id="accept">Aceptar</button><button id="reject" class="danger">Rechazar</button></div><pre id="result">Sin consulta</pre></section></div><section><h2>04 / Actividad y evidencia</h2><pre id="log" aria-live="polite">Listo para iniciar.</pre></section><footer>FacturaChain · Solo laboratorio · No sustituye la validación tributaria.</footer></main><script src="app.js" defer></script></body></html>
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>FacturaChain | Registro documental</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand">
+        <span class="logo">FC</span>
+        <div>FacturaChain<small>Laboratorio de confianza digital</small></div>
+      </div>
+      <span class="pill" id="status">Sin conexión</span>
+    </header>
+    <main>
+      <div class="hero">
+        <div>
+          <span class="eyebrow">BCY0010 / PROTOTIPO ACADÉMICO</span>
+          <h1>Integridad documental,<br />de principio a fin.</h1>
+          <p>
+            Registra una huella SHA-256, verifica su integridad y resuelve una factura
+            desde la cuenta receptora.
+          </p>
+        </div>
+        <div class="metric">
+          <small>FACTURAS REGISTRADAS</small><strong id="count">—</strong
+          ><button id="refresh" class="secondary">Actualizar total</button>
+        </div>
+      </div>
+      <div class="notice" id="notice">
+        Entorno educativo. Usa únicamente archivos ficticios. La simulación no ejecuta
+        blockchain.
+      </div>
+      <section>
+        <h2>01 / Entorno de trabajo</h2>
+        <div class="grid">
+          <div>
+            <label>Modalidad</label
+            ><select id="mode">
+              <option value="evm">EVM local · transacciones de prueba</option>
+              <option value="local">Simulación · sin blockchain</option>
+            </select>
+          </div>
+          <div>
+            <label>Participante</label
+            ><select id="role"></select>
+          </div>
+        </div>
+        <button id="connect">Conectar entorno</button
+        ><button id="sign" class="secondary">Firmar para iniciar</button>
+        <pre id="account">Sin conexión</pre>
+        <pre id="session">Sesión sin firmar</pre>
+      </section>
+      <div class="grid">
+        <section>
+          <h2>02 / Registro e integridad</h2>
+          <label>Folio o ID bytes32</label><input id="folio" value="DEMO-001" /><label
+            >Archivo ficticio</label
+          ><input id="file" type="file" /><a href="factura_demo.txt" download
+            >Archivo de ejemplo</a
+          ><label>Dirección del receptor</label
+          ><input id="recipient" placeholder="0x…" /><button id="register">
+            Registrar factura</button
+          ><button id="verify" class="secondary">Verificar documento</button>
+          <pre id="hashes">La huella se calcula en el navegador.</pre>
+        </section>
+        <section>
+          <h2>03 / Consulta y resolución</h2>
+          <label>Folio o ID bytes32</label><input id="lookup" value="DEMO-001" /><button
+            id="read"
+            class="secondary"
+          >
+            Consultar estado
+          </button>
+          <div class="grid">
+            <button id="accept">Aceptar</button
+            ><button id="reject" class="danger">Rechazar</button>
+          </div>
+          <pre id="result">Sin consulta</pre>
+        </section>
+      </div>
+      <section>
+        <h2>04 / Actividad y evidencia</h2>
+        <pre id="log" aria-live="polite">Listo para iniciar.</pre>
+      </section>
+      <footer>
+        FacturaChain · Solo laboratorio · No sustituye la validación tributaria.
+      </footer>
+    </main>
+    <script src="app.js" defer></script>
+  </body>
+</html>
